@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safety Tips | Crossian Care</title>
+
+    <!-- Links to the CSS file that styles this Safety Tips page -->
+    <link rel="stylesheet" href="Safetytips.css">
+
+    <!-- Sets the browser tab icon to the HCDC logo -->
+    <link href="Images/HcdcLogo.png" rel="icon">
+</head>
+<body>
+
+    <!-- NAVIGATION BAR: same navbar used across all pages for easy navigation -->
+    <nav class="navbar">
+
+        <!-- Logo that brings the user back to the main dashboard when clicked -->
+        <a href="MainDashboard.html" class="logo">
+            <img src="Images/HcdcLogo.png" alt="HCDC Logo" class="logo-img">
+            Crossian<span>Care</span>
+        </a>
+
+        <!-- Page navigation links — "Services" is marked active since Safety Tips is under Services -->
+        <ul class="nav-links">
+            <li><a href="MainDashboard.html">Home</a></li>
+            <li><a href="Services.html" class="active">Services</a></li>
+            <li><a href="About.html">About</a></li>
+
+            <!-- Emergency button styled separately so it's easy to spot -->
+            <li><a href="Emergency.html" class="btn-cta">Emergency Contact</a></li>
+
+            <!-- Profile icon on the top right — clicking it shows the logout dropdown -->
+            <li class="profile-container">
+                <div class="profile-icon" id="profileIcon">??</div>
+                <!-- Dropdown that appears when the profile icon is clicked -->
+                <div class="profile-dropdown" id="profileDropdown">
+                    <button id="logoutBtn" class="logout-link">Logout</button>
+                </div>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- HERO SECTION: the banner at the top of the Safety Tips page -->
+    <header class="safety-hero">
+        <div class="container">
+            <!-- Small badge above the main heading -->
+            <div class="badge"><strong>Stay Protected</strong></div>
+            <h1>Campus <span>Safety</span> Guidelines</h1>
+            <p><strong>Your health and safety are our top priorities. Review our visual guide below for essential campus wellness tips.</strong></p>
+        </div>
+    </header>
+
+    <!-- STATS BAR: four quick numbers about the safety program -->
+    <!-- data-target holds the number each stat will count up to (handled by Safetytips.js) -->
+    <div class="stats-bar">
+
+        <!-- Stat 1: Total number of safety topics covered on this page -->
+        <div class="stat-pill" data-target="8">
+            <span class="stat-num">0</span>
+            <span class="stat-label">Safety Topics Covered</span>
+        </div>
+
+        <!-- Stat 2: The clinic's emergency support availability (24 hours) -->
+        <div class="stat-pill" data-target="24">
+            <span class="stat-num">0</span>
+            <span class="stat-label">Hour Emergency Support</span>
+        </div>
+
+        <!-- Stat 3: Number of health advisories that have been issued -->
+        <div class="stat-pill" data-target="100">
+            <span class="stat-num">0</span>
+            <span class="stat-label">Health Advisories Issued</span>
+        </div>
+
+        <!-- Stat 4: Number of health partners the campus works with -->
+        <div class="stat-pill" data-target="5">
+            <span class="stat-num">0</span>
+            <span class="stat-label">Campus Health Partners</span>
+        </div>
+
+    </div>
+
+    <!-- SAFETY GALLERY SECTION: a grid of 8 safety tip images with hover overlays -->
+    <section class="tips-image-section">
+        <div class="container">
+
+            <!-- Each image-wrapper shows a photo and reveals an overlay text when hovered -->
+            <div class="safety-gallery">
+
+                <!-- Safety Tip 1: Hospital emergency color codes -->
+                <div class="image-wrapper">
+                    <img src="Images/safetytip1.png" alt="Hospital Codes" class="safety-photo">
+                    <!-- Overlay text that slides up when the user hovers over the image -->
+                    <div class="image-overlay">
+                        <h3>Hospital Emergency Codes</h3>
+                        <p>Learn the color-coded alerts to respond effectively during campus medical or fire emergencies.</p>
+                    </div>
+                </div>
+
+                <!-- Safety Tip 2: Heart health and how to protect it -->
+                <div class="image-wrapper">
+                    <img src="Images/safetytip2.png" alt="Heart Health" class="safety-photo">
+                    <div class="image-overlay">
+                        <h3>Heart Wellness</h3>
+                        <p>Prevent heart disease through daily exercise and a balanced diet rich in fruits and vegetables.</p>
+                    </div>
+                </div>
+
+                <!-- Safety Tip 3: Road and traffic awareness for students -->
+                <div class="image-wrapper">
+                    <img src="Images/safetytip3.png" alt="Traffic Safety" class="safety-photo">
+                    <div class="image-overlay">
+                        <h3>Traffic Awareness</h3>
+                        <p>Stay alert on the road. Drivers should avoid distractions, and students must use designated crosswalks.</p>
+                    </div>
+                </div>
+
+                <!-- Safety Tip 4: Healthy eating habits, especially during holidays -->
+                <div class="image-wrapper">
+                    <img src="Images/safetytip4.png" alt="Healthy Eating" class="safety-photo">
+                    <div class="image-overlay">
+                        <h3>Healthy Holiday Eating</h3>
+                        <p>Manage your sugar and salt intake during the holidays by choosing nutrient-dense whole foods.</p>
+                    </div>
+                </div>
+
+                <!-- Safety Tip 5: Hygiene practices inside school classrooms -->
+                <div class="image-wrapper">
+                    <img src="Images/safetytip5.png" alt="School Safety" class="safety-photo">
+                    <div class="image-overlay">
+                        <h3>Campus Hygiene</h3>
+                        <p>Maintain safety by washing hands regularly and following proper respiratory etiquette in classrooms.</p>
+                    </div>
+                </div>
+
+                <!-- Safety Tip 6: Recognizing early signs of diabetes -->
+                <div class="image-wrapper">
+                    <img src="Images/safetytip6.png" alt="Diabetes Awareness" class="safety-photo">
+                    <div class="image-overlay">
+                        <h3>Diabetes Prevention</h3>
+                        <p>Monitor blood glucose levels and recognize early symptoms like fatigue or blurred vision.</p>
+                    </div>
+                </div>
+
+                <!-- Safety Tip 7: Infection control and public health guidelines -->
+                <div class="image-wrapper">
+                    <img src="Images/safetytip7.png" alt="Public Health" class="safety-photo">
+                    <div class="image-overlay">
+                        <h3>Infection Control</h3>
+                        <p>Stay updated on public health advisories and follow local guidelines for screening and management.</p>
+                    </div>
+                </div>
+
+                <!-- Safety Tip 8: Back-to-school safety reminders -->
+                <div class="image-wrapper">
+                    <img src="Images/safetytip8.png" alt="Back to School" class="safety-photo">
+                    <div class="image-overlay">
+                        <h3>Back-to-School Safety</h3>
+                        <p>Walk with a buddy and identify trusted adults on campus to ensure a safe learning environment.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- DID YOU KNOW SECTION: a slideshow-style card showing health facts one at a time -->
+    <section class="didyouknow-section">
+        <div class="container">
+
+            <!-- Section heading -->
+            <div class="dyk-header">
+                <span class="dyk-badge">Health Facts</span>
+                <h2>Did You <span>Know?</span></h2>
+                <p>Quick health facts every student should know — tap the arrows or dots to explore.</p>
+            </div>
+
+            <!-- DATA CONTAINER: holds all the health fact data as hidden HTML elements -->
+            <!-- Safetytips.js reads these and uses them to fill the visible card below -->
+            <div class="dyk-container" id="dykDataContainer">
+
+                <!-- Fact 1: Hydration — how much of our body is water -->
+                <div class="dyk-data-item" 
+                    data-category="Hydration" 
+                    data-stat="70%"
+                    data-title="Your Body is Mostly Water"
+                    data-img="Images/Bodywater.png" 
+                    data-alt="Water droplets forming a human silhouette"
+                    data-text="The human body is about <strong>70% water</strong>. Even mild dehydration (losing just 1–2% of body water) can impair concentration, mood, and physical performance. Drink up!">
+                </div>
+
+                <!-- Fact 2: Sleep — how many hours young adults need -->
+                <div class="dyk-data-item" 
+                    data-category="Sleep" 
+                    data-stat="8–10h"
+                    data-title="Sleep Powers Your Performance"
+                    data-img="Images/Sleep.png" 
+                    data-alt="Person sleeping peacefully"
+                    data-text="Teenagers and young adults need <strong>8–10 hours of sleep</strong> per night. Chronic sleep deprivation weakens the immune system and significantly increases the risk of accidents.">
+                </div>
+
+                <!-- Fact 3: Hygiene — how fast a sneeze travels -->
+                <div class="dyk-data-item" 
+                    data-category="Hygiene" 
+                    data-stat="160 km/h"
+                    data-title="A Sneeze Travels Fast"
+                    data-img="Images/Sneeze.png" 
+                    data-alt="Person covering mouth to prevent spread of germs"
+                    data-text="A single sneeze can project droplets at speeds up to <strong>160 km/h</strong> and spread over 8 meters. Always cover your mouth and nose with your elbow, not your hand.">
+                </div>
+
+                <!-- Fact 4: Heart Health — how many times the heart beats per day -->
+                <div class="dyk-data-item" 
+                    data-category="Heart Health" 
+                    data-stat="100K"
+                    data-title="Your Heart Never Rests"
+                    data-img="Images/Heart.png" 
+                    data-alt="Heart health and exercise"
+                    data-text="The heart beats approximately <strong>100,000 times a day</strong>. Just 30 minutes of brisk walking five times a week can reduce your risk of heart disease by up to 35%.">
+                </div>
+
+                <!-- Fact 5: Mental Health — how common mental health conditions are worldwide -->
+                <div class="dyk-data-item" 
+                    data-category="Mental Health" 
+                    data-stat="1 in 4"
+                    data-title="Mental Health Matters"
+                    data-img="Images/Mentalhealth.png" 
+                    data-alt="Person meditating for mental wellness"
+                    data-text="<strong>1 in 4 people</strong> worldwide will experience a mental health condition at some point in their lives. Seeking help early is a sign of strength, not weakness.">
+                </div>
+
+                <!-- Fact 6: Fire Safety — the most common cause of campus fires -->
+                <div class="dyk-data-item" 
+                    data-category="Fire Safety" 
+                    data-stat="Kitchen Fires"
+                    data-title="Kitchen Fires Lead the Stats"
+                    data-img="Images/Fire.png" 
+                    data-alt="Fire safety awareness"
+                    data-text="Most campus fires are caused by unattended cooking or faulty electrical equipment. Never leave food cooking unattended and <strong>report frayed wires</strong> to facilities immediately.">
+                </div>
+
+            </div>
+
+            <!-- VISIBLE CARD: this is what the user actually sees — filled in by Safetytips.js -->
+            <!-- The JS pulls data from the hidden items above and displays it here -->
+            <div class="dyk-card" id="dykCard">
+                <div class="dyk-card-img">
+                    <!-- Image updates each time the user moves to a new fact -->
+                    <img id="dykImg" src="" alt="Health Image" class="dyk-img">
+                    <!-- Category label (e.g. "Hydration", "Sleep") shown on top of the image -->
+                    <span class="dyk-category" id="dykCategory"></span>
+                </div>
+                <div class="dyk-card-body">
+                    <!-- Large highlighted stat (e.g. "70%", "100K") shown prominently -->
+                    <div class="dyk-stat-highlight" id="dykStat"></div>
+                    <!-- Title of the current fact -->
+                    <h3 class="dyk-fact-title" id="dykTitle"></h3>
+                    <!-- Full description text of the current fact -->
+                    <p id="dykText"></p>
+                </div>
+            </div>
+
+            <!-- NAVIGATION CONTROLS: dots and arrows to move between facts -->
+            <div class="dyk-footer-nav">
+
+                <!-- Dot indicators — one dot per fact; the active dot is highlighted -->
+                <div class="dyk-dots" id="dykDots"></div>
+
+                <!-- Arrow buttons to go to the previous or next fact -->
+                <div class="dyk-nav-arrows">
+                    <!-- Left arrow: goes to the previous fact -->
+                    <button class="dyk-btn" id="dykPrev">&#8592;</button>
+                    <!-- Counter showing current position (e.g. "2 / 6") -->
+                    <span class="dyk-counter"><span id="dykCurrent">1</span> / <span id="dykTotal">6</span></span>
+                    <!-- Right arrow: goes to the next fact -->
+                    <button class="dyk-btn" id="dykNext">&#8594;</button>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- BACK BUTTON: brings the user back to the Services page -->
+    <div class="back-action">
+        <a href="Services.html" class="btn-secondary-outline">← Back to Services</a>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 School Clinic. All Rights Reserved.</p>
+            <p>GH Building, Room 103 | mdc@hcdc.edu.ph</p>
+        </div>
+    </footer>
+
+    <!-- Handles syncing the logged-in user's info (like showing their initials in the profile icon) -->
+    <script src="auth-sync.js"></script>
+
+    <!-- Loads the Safety Tips logic: stat counter animation, gallery hover effects,
+         and the Did You Know slideshow (reading data items and updating the visible card) -->
+    <script src="Safetytips.js"></script>
+
+</body>
+</html>

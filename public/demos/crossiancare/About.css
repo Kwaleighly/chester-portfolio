@@ -1,0 +1,762 @@
+/* About.css
+   Simple comments added so you can explain each part during the presentation.
+   Each comment uses plain words and stays close to the original layout.
+*/
+
+/* Root color variables used across the page */
+:root {
+    --primary: #b00d08;
+    --primary-dark: #8b0a06;
+    --accent: #1e90ff;
+    --accent-light: #e6f2ff;
+    --white: #ffffff;
+    --danger: #e53e3e;
+    --text: #2d3748;
+    --bg-light: #fdf2f2;
+}
+
+/* Small spacing for story paragraphs */
+.story-text p {
+    margin-bottom: 1.5rem;
+}
+
+/* Reset box model and remove default spacing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Base body styles: font, color and background */
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+    background: var(--white);
+}
+
+/* Navbar layout and sticky behavior */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 10%;
+    background: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* Logo area: text and small icon */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 700;
+    font-size: 1.4rem;
+    letter-spacing: 0.5px;
+    color: var(--text);
+    text-decoration: none;
+}
+
+/* Highlight part of the logo in primary color */
+.logo span {
+    color: var(--primary);
+}
+
+/* Logo image sizing */
+.logo-img {
+    height: 45px;           
+    width: auto;
+    object-fit: contain;
+}
+
+/* Navigation links layout */
+.nav-links {
+    display: flex;
+    list-style: none;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+/* Space between nav items */
+.nav-links li {
+    margin-left: 2rem;
+}
+
+/* Link base styles */
+.nav-links li a {
+    text-decoration: none;
+    color: #444;
+    font-weight: 600;
+    transition: 0.3s;
+    position: relative;
+    padding: 5px 0;
+}
+
+/* Underline animation element for links */
+.nav-links li a::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: var(--primary);
+    border-radius: 10px;
+    transform: scaleX(0);
+    transform-origin: bottom right;
+    transition: transform 0.3s ease-out;
+}
+
+/* Hover effect for link underline */
+.nav-links li a:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+}
+
+/* Active link shows underline */
+.nav-links li a.active::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+}
+
+/* Primary call-to-action button style */
+.btn-cta {
+    background: var(--primary) !important;
+    color: var(--white) !important;
+    padding: 10px 30px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s;
+    white-space: nowrap;
+    min-width: 200px;
+}
+
+/* Hover for CTA: lift and darker color */
+.btn-cta:hover {
+    background: var(--primary-dark) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(176, 13, 8, 0.3);
+}
+
+/* Hero section for about page: centered text */
+.about-hero {
+    height: 50vh;
+    background: linear-gradient(135deg, var(--primary-dark), #1a202c);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+/* Main heading in hero */
+.about-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+}
+
+/* Accent color for part of the heading */
+.about-hero h1 span {
+    color: var(--accent);
+}
+
+/* Hero paragraph sizing and max width */
+.about-hero p {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto;
+    opacity: 0.9;
+}
+
+/* Small badge style used in hero or sections */
+.badge {
+    background: var(--accent);
+    color: var(--white);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    margin-bottom: 1rem;
+    display: inline-block;
+}
+
+/* Tag style for small labels */
+.tag {
+    color: var(--primary);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.8rem;
+}
+
+/* Story section spacing */
+.story-section {
+    padding: 8rem 10%;
+    background: var(--white);
+}
+
+/* Container max width */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Two-column layout for story area */
+.flex-split {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 5rem;
+    align-items: center;
+}
+
+/* Story image styling */
+.story-image img {
+    width: 107%;
+    border-radius: 15px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* Decorative experience badge positioned over image */
+.experience-badge {
+    position: absolute;
+    bottom: -160px;
+    right: -20px;
+    background: var(--primary);
+    color: white;
+    padding: 2rem;
+    border-radius: 25px;
+    text-align: center;
+}
+
+/* Story text heading style */
+.story-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    margin: 1rem 0 2rem;
+}
+
+/* Values section with light background */
+.values-section {
+    padding: 8rem 10%;
+    background: var(--bg-light);
+}
+
+/* Section title style */
+.section-title {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    margin-bottom: 4rem;
+}
+
+/* Grid for value cards */
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+/* Individual value card look */
+.value-card {
+    background: var(--white);
+    padding: 3.5rem 2rem;
+    border-radius: 20px;
+    text-align: center;
+    transition: 0.4s;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* Hover lift for value cards */
+.value-card:hover {
+    transform: translateY(-15px);
+    border-color: var(--accent);
+    box-shadow: 0 30px 60px rgba(30, 144, 255, 0.1);
+}
+
+/* Footer call-to-action area */
+.about-footer-cta {
+    padding: 6rem 10%;
+    text-align: center;
+    background: var(--primary-dark);
+    color: white;
+}
+
+/* White appointment button used on dark background */
+.btn-appointment-white {
+    display: inline-block;
+    margin-top: 2rem;
+    padding: 1.2rem 3rem;
+    background: var(--accent);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+/* Hover effect flips colors */
+.btn-appointment-white:hover {
+    background: var(--white);
+    color: var(--accent);
+    transform: scale(1.05);
+    border: 2px solid var(--accent);
+}
+
+/* Active press state */
+.btn-appointment-white:active {
+    transform: scale(0.98);
+}
+
+/* Footer area */
+footer {
+    padding: 3rem;
+    text-align: center;
+    background: #1a202c;
+    color: #a0aec0;
+}
+
+/* Simple fade-in animation class */
+.fade-in {
+    animation: fadeInUp 1s ease forwards;
+}
+
+/* Keyframes for fade-in-up */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive: stack columns on small screens */
+@media (max-width: 900px) {
+    .flex-split,
+    .values-grid {
+        grid-template-columns: 1fr;
+    }
+    .navbar {
+        padding: 1rem 5%;
+    }
+}
+
+/* Icon area for value cards */
+.value-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+/* Icon image sizing */
+.value-icon img {
+    width: 50px;    
+    height: 50px;
+    object-fit: contain;
+}
+
+/* Active nav link color */
+.nav-links a.active {
+    color: var(--primary) !important;
+}
+
+/* Profile area wrapper */
+.profile-container {
+    position: relative;
+    margin-left: 1.5rem;
+    cursor: pointer;
+}
+
+/* Small round profile icon */
+.profile-icon {
+    width: 45px;
+    height: 45px;
+    background-color: var(--accent);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+    border: 2px solid var(--white);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Dropdown menu for profile */
+.profile-dropdown {
+    display: none;
+    position: absolute;
+    top: 55px;
+    right: 0;
+    background: white;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    z-index: 1001;
+    min-width: 120px;
+}
+
+/* Show dropdown when class added */
+.profile-dropdown.show {
+    display: block;
+}
+
+/* Logout button inside dropdown */
+.logout-link {
+    width: 100%;
+    padding: 12px 20px;
+    border: none;
+    background: none;
+    color: var(--danger);
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+/* Hover for logout */
+.logout-link:hover {
+    background: var(--bg-light);
+}
+
+/* Stats bar area with primary background */
+.stats-bar {
+    background: var(--primary);
+    padding: 3.5rem 10%;
+}
+
+/* Grid for stats */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    text-align: center;
+}
+
+/* Individual stat item color */
+.stat-item {
+    color: var(--white);
+}
+
+/* Number layout inside stat */
+.stat-number-wrap {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 2px;
+}
+
+/* Large stat number font */
+.stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* Suffix for stat numbers */
+.stat-suffix {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+/* Label under stat number */
+.stat-label {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    opacity: 0.85;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+/* Responsive stats grid */
+@media (max-width: 900px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mission and vision section */
+.mission-vision-section {
+    padding: 6rem 10%;
+    background: var(--bg-light);
+}
+
+/* Grid for mission/vision cards */
+.mv-grid {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.07);
+}
+
+/* Card inside mission/vision */
+.mv-card {
+    flex: 1;
+    padding: 4rem 3.5rem;
+}
+
+/* Add divider for mission card */
+.mission-card {
+    border-right: 1px solid rgba(0,0,0,0.06);
+}
+
+/* Thin divider element */
+.mv-divider {
+    width: 1px;
+    background: rgba(0,0,0,0.06);
+    flex-shrink: 0;
+}
+
+/* Icon box for mission/vision */
+.mv-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+/* Mission icon color */
+.mission-card .mv-icon {
+    background: rgba(176, 13, 8, 0.08);
+    color: var(--primary);
+}
+
+/* Vision icon color */
+.vision-card .mv-icon {
+    background: rgba(30, 144, 255, 0.1);
+    color: var(--accent);
+}
+
+/* SVG sizing inside icon */
+.mv-icon svg {
+    width: 28px;
+    height: 28px;
+}
+
+/* Card heading style */
+.mv-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+    color: var(--text);
+}
+
+/* Card paragraph style */
+.mv-card p {
+    color: #555;
+    line-height: 1.8;
+    font-size: 1rem;
+}
+
+/* Responsive mission/vision layout */
+@media (max-width: 900px) {
+    .mv-grid {
+        flex-direction: column;
+    }
+    .mv-divider { display: none; }
+    .mission-card { border-right: none; border-bottom: 1px solid rgba(0,0,0,0.06); }
+}
+
+/* Team section spacing */
+.team-section {
+    padding: 8rem 10%;
+    background: var(--white);
+    text-align: center;
+}
+
+/* Grid for team cards */
+.team-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+/* Team card layout and hover */
+.team-card {
+    flex: 0 1 calc(33.333% - 2rem); 
+    min-width: 300px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.07);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: left;
+    background: var(--white);
+}
+
+/* Hover lift for team card */
+.team-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+}
+
+/* Photo area inside team card */
+.team-photo {
+    width: 100%;
+    height: 240px;
+    overflow: hidden;
+}
+
+/* Image inside photo area */
+.team-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+/* Slight zoom on hover */
+.team-card:hover .team-photo img {
+    transform: scale(1.05);
+}
+
+/* Team info area */
+.team-info {
+    padding: 1.8rem;
+}
+
+/* Team member name style */
+.team-info h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: 0.3rem;
+    color: var(--text);
+}
+
+/* Role badge style */
+.team-role {
+    display: inline-block;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 0.8rem;
+    letter-spacing: 0.3px;
+}
+
+/* Team description */
+.team-info p {
+    font-size: 0.9rem;
+    color: #666;
+    line-height: 1.6;
+}
+
+/* Responsive team card full width on small screens */
+@media (max-width: 900px) {
+    .team-card {
+        flex: 1 1 100%;
+    }
+}
+
+/* Testimonials section with dark gradient */
+.testimonials-section {
+    padding: 8rem 10%;
+    background: linear-gradient(135deg, var(--primary-dark), #1a202c);
+    text-align: center;
+}
+
+/* Grid for testimonial cards */
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+/* Testimonial card look */
+.testimonial-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 2.5rem 2rem;
+    text-align: left;
+    transition: background 0.3s ease;
+}
+
+/* Hover slightly brightens testimonial */
+.testimonial-card:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+/* Large quote mark style */
+.quote-mark {
+    font-size: 4rem;
+    line-height: 1;
+    color: var(--accent);
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 0.5rem;
+}
+
+/* Testimonial text color and spacing */
+.testimonial-card p {
+    color: rgba(255,255,255,0.85);
+    line-height: 1.75;
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Author area layout */
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+/* Small avatar circle */
+.author-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+}
+
+/* Author name style */
+.testimonial-author strong {
+    display: block;
+    color: var(--white);
+    font-size: 0.95rem;
+}
+
+/* Author role or subtitle */
+.testimonial-author span {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.55);
+}
+
+/* Stack testimonials on small screens */
+@media (max-width: 900px) {
+    .testimonials-grid {
+        grid-template-columns: 1fr;
+    }
+}

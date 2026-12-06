@@ -1,0 +1,665 @@
+/* Services.css
+   Comments added to explain each section for the services page.
+*/
+
+/* Root variables shared across services page */
+:root {
+    --primary: #b00d08;
+    --primary-dark: #8b0a06;
+    --accent: #1e90ff;
+    --accent-light: #e6f2ff;
+    --white: #ffffff;
+    --danger: #e53e3e;
+    --text: #2d3748;
+    --bg-light: #fdf2f2;
+}
+
+/* Reset defaults */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Base body styles */
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* Navbar layout and sticky behavior */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 10%;
+    background: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* Logo area */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 700;
+    font-size: 1.4rem;
+    letter-spacing: 0.5px;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+/* Logo image sizing */
+.logo-img {
+    height: 45px;           
+    width: auto;
+    object-fit: contain;
+}
+
+/* Nav links layout */
+.nav-links {
+    display: flex;
+    list-style: none;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li {
+    margin-left: 2rem;
+}
+
+/* Link base styles and underline animation */
+.nav-links li a {
+    text-decoration: none;
+    color: #444;
+    font-weight: 600;
+    transition: 0.3s;
+    position: relative;
+    padding: 5px 0;
+}
+
+.nav-links li a::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: var(--primary);
+    border-radius: 10px;
+    transform: scaleX(0);
+    transform-origin: bottom right;
+    transition: transform 0.3s ease-out;
+}
+
+.nav-links li a:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+}
+
+.nav-links li a.active::after {
+    transform: scaleX(1);
+}
+
+.nav-links li a:hover,
+.nav-links li a.active {
+    color: var(--primary);
+}
+
+/* CTA button style */
+.btn-cta {
+    background: var(--primary) !important;
+    color: var(--white) !important;
+    padding: 10px 30px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+    white-space: nowrap; 
+    min-width: 200px;
+}
+.btn-cta:hover {
+    background: var(--primary-dark) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(176, 13, 8, 0.3);
+}
+
+/* Services hero area */
+.services-hero {
+    height: 50vh;
+    background: linear-gradient(135deg, var(--primary-dark), #1a202c);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+/* Hero heading style */
+.services-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+}
+
+.services-hero h1 span {
+    color: var(--accent);
+}
+
+/* Small badge used in hero */
+.badge {
+    background: var(--accent);
+    color: var(--white);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    margin-bottom: 1rem;
+    display: inline-block;
+}
+
+/* Detailed services area spacing */
+.detailed-services {
+    padding: 5rem 10%;
+    background: var(--bg-light);
+}
+
+/* Container max width */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Row for each service with image and text */
+.service-row {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    margin-bottom: 4rem;
+}
+
+/* Reverse row for alternating layout */
+.service-row.reverse {
+    flex-direction: row-reverse;
+}
+
+/* Info column for service */
+.service-info {
+    flex: 1.2;
+}
+
+/* Tag style for small labels */
+.tag {
+    color: var(--primary);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.8rem;
+}
+
+/* Service heading style */
+.service-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    margin: 1rem 0;
+}
+
+/* Checklist style for features */
+.check-list {
+    list-style: none;
+    margin-top: 1.5rem;
+}
+
+.check-list li {
+    margin-bottom: 0.8rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+}
+
+/* Check mark before each list item */
+.check-list li::before {
+    content: "✓";
+    color: var(--primary);
+    font-weight: bold;
+    margin-right: 15px;
+    font-size: 1.2rem;
+}
+
+/* Display card for service visuals */
+.service-display-card {
+    flex: 1;
+    background: var(--white);
+    padding: 4rem 3rem;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+    transition: 0.4s;
+    text-align: center;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* Hover lift for display card */
+.service-display-card:hover {
+    transform: translateY(-15px);
+    border-color: var(--accent);
+    box-shadow: 0 30px 60px rgba(30, 144, 255, 0.1);
+}
+
+/* Icon inside service card */
+.service-display-card .icon {
+    font-size: 4rem;
+    display: block;
+    margin-bottom: 1.5rem;
+}
+
+/* Small mini button used inside cards */
+.btn-mini {
+    margin-top: 2rem;
+    padding: 0.8rem 2rem;
+    border: 2px solid var(--primary);
+    background: transparent;
+    color: var(--primary);
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: 600;
+}
+
+.btn-mini:hover {
+    background: var(--primary);
+    color: var(--white);
+}
+
+/* Emergency bar section to highlight urgent services */
+.emergency-bar {
+    background: var(--primary-dark);
+    padding: 6rem 10%;
+    text-align: center;
+    color: white;
+}
+
+.emergency-bar h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.emergency-bar p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+/* Appointment button used in services */
+.btn-appointment {
+    width: 100%;
+    padding: 1rem;
+    background: var(--accent);
+    color: var(--white);
+    border: 2px solid transparent;
+    border-radius: 50px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    margin-top: 30px;
+}
+
+.btn-appointment:hover {
+    background: var(--white);
+    color: var(--accent);
+    transform: scale(1.05);
+    border: 2px solid var(--accent);
+}
+
+/* Footer area */
+footer {
+    padding: 4rem;
+    text-align: center;
+    background: #1a202c;
+    color: #a0aec0;
+}
+
+/* Fade-in helper class */
+.fade-in {
+    animation: fadeInUp 1s ease forwards;
+}
+
+/* Keyframes for fade-in-up */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive layout: stack rows on small screens */
+@media (max-width: 968px) {
+    .service-row,
+    .service-row.reverse {
+        flex-direction: column;
+        text-align: center;
+        gap: 3rem;
+    }
+    .navbar {
+        padding: 1rem 5%;
+    }
+}
+
+/* Side drawer for scheduling or details */
+.side-drawer {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 400px;
+    height: 100%;
+    background: white;
+    z-index: 1001;
+    transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 60px 30px 40px; 
+    box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+    overflow-y: auto;
+}
+
+.side-drawer.open {
+    right: 0;
+}
+
+/* Overlay behind drawer */
+.drawer-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    display: block !important;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.drawer-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Schedule table inside drawer */
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 25px 0;
+}
+
+.schedule-table td {
+    padding: 15px 5px;
+    border-bottom: 1px solid #eee;
+    font-size: 0.95rem;
+}
+
+/* Active nav link color */
+.nav-links a.active {
+    color: var(--primary) !important;
+}
+
+/* Close button for drawer */
+.close-btn {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #888;
+    cursor: pointer;
+    transition: 0.3s;
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    line-height: 1;
+    z-index: 1002;
+}
+
+.close-btn:hover {
+    color: var(--primary);
+    transform: scale(1.1);
+}
+
+/* Small header inside drawer forms */
+.form-header-mini {
+    margin-bottom: 20px;
+}
+
+.form-header-mini h2 {
+    font-size: 1.6rem;
+    color: var(--text);
+    margin-bottom: 5px;
+}
+
+/* Safety white button used in services */
+.btn-safety-white {
+    margin-top: 2rem;
+    padding: 1.2rem 3rem;
+    background: var(--accent);
+    color: var(--white);
+    border: 2px solid transparent;
+    border-radius: 50px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-safety-white:hover {
+    background: var(--white);
+    color: var(--accent);
+    transform: scale(1.05);
+    border: 2px solid var(--accent);
+}
+
+.btn-safety-white:active {
+    transform: scale(0.98);
+}
+
+/* Section header style */
+.section-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    margin-top: 10px;
+}
+
+.section-header h2 span {
+    color: var(--primary);
+}
+
+/* Step card hover */
+.step-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+/* Step card heading color */
+.step-card h3 {
+    margin-bottom: 1rem;
+    color: var(--primary);
+}
+
+/* Small stat item style */
+.stat-item p {
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+/* Responsive grid for stats */
+@media (max-width: 768px) {
+    .stats-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* Profile area (same pattern) */
+.profile-container {
+    position: relative;
+    margin-left: 1.5rem;
+    cursor: pointer;
+}
+
+.profile-icon {
+    width: 45px;
+    height: 45px;
+    background-color: var(--accent);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+    border: 2px solid var(--white);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.profile-dropdown {
+    display: none;
+    position: absolute;
+    top: 55px;
+    right: 0;
+    background: white;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    z-index: 1001;
+    min-width: 120px;
+}
+
+.profile-dropdown.show {
+    display: block;
+}
+
+/* Logout link inside profile dropdown */
+.logout-link {
+    width: 100%;
+    padding: 12px 20px;
+    border: none;
+    background: none;
+    color: var(--danger);
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.logout-link:hover {
+    background: var(--bg-light);
+}
+
+/* FAQ section for services */
+.service-faq {
+    padding: 6rem 10%;
+    background: var(--white);
+}
+
+.service-faq .section-subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 3rem;
+    font-size: 1rem;
+}
+
+/* Accordion used in FAQ (same pattern as others) */
+.accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.accordion-item {
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--white);
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.6s ease, transform 0.6s ease, border-color 0.3s;
+}
+
+.accordion-item.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.accordion-header {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 1.2rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.2s;
+}
+
+.accordion-header:hover {
+    background: var(--bg-light);
+}
+
+.accordion-header[aria-expanded="true"] {
+    background: var(--bg-light);
+    color: var(--primary);
+}
+
+.accordion-arrow {
+    margin-left: auto;
+    font-size: 1.2rem;
+    transition: transform 0.3s ease;
+    color: var(--primary);
+    flex-shrink: 0;
+}
+
+.accordion-header[aria-expanded="true"] .accordion-arrow {
+    transform: rotate(180deg);
+}
+
+.accordion-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.35s ease;
+    padding: 0 1.5rem;
+}
+
+.accordion-body.open {
+    max-height: 300px;
+    padding: 0 1.5rem 1.4rem;
+}
+
+.accordion-body p {
+    color: #555;
+    line-height: 1.75;
+    font-size: 0.95rem;
+}

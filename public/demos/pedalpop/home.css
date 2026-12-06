@@ -1,0 +1,346 @@
+:root {
+    --nav-height: 50px;
+}
+
+body {
+    font-family: Verdana, sans-serif;
+    background-color: #ffffff;
+    margin: 0;
+    padding: 0;
+    padding-top: var(--nav-height);
+}
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--nav-height);
+    padding: 0 20px;
+    z-index: 9999;
+    background-color: #ffffff;
+    box-sizing: border-box;
+    border-bottom: #000 1px solid;
+}
+
+.logo {
+    color: #000000;
+    margin: 0;
+    font-weight: bold;
+    font-size: calc(var(--nav-height) * 0.35);
+    line-height: var(--nav-height);
+    margin: center;
+}
+
+.navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 22px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 0;
+    height: var(--nav-height);
+    align-items: center;
+}
+
+.navbar li { position: relative; }
+.navbar a {
+    text-decoration: none;
+    color: #000;
+    font-size: 16px;
+    padding: 8px 6px;
+    transition: 0.18s;
+}
+
+.navbar a:hover,
+.navbar a.active { color: #b610ae; } 
+.logo-link {
+    position: absolute;
+    right: 20px;
+    top: 0;
+    height: var(--nav-height);
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+}   
+.logo { margin: 0; font-weight: bold; font-size: calc(var(--nav-height) * 0.50); line-height: var(--nav-height); }
+.nav-item.shop .submenu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff;
+    padding: 6px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    z-index: 2000;
+}
+.nav-item.shop:hover .submenu,
+.nav-item.shop:focus-within .submenu { display: block; }
+
+.nav-item.shop .submenu a {
+    display: block;
+    padding: 6px 12px;
+    color: #000;
+    text-decoration: none;
+}
+.nav-item.shop .submenu a:hover { color: #6A0DAD; }
+.navbar.logo-left .logo-link {
+    left: 20px;
+    right: auto;
+}
+.navbar.logo-left {
+    padding-left: 84px; 
+    box-sizing: border-box;
+}
+
+.hero {
+    text-align: center;
+    height: 90vh;
+    background-image: url("images/BIKE\ BIKE.png");
+    background-size: cover;
+    background-position: center;
+    margin-top: 0px;
+}
+
+.herro {
+    text-align: center;
+    height: 90vh;
+    background-image: url("Images/anotherbig.png");
+    background-size: cover;
+    background-position: center;
+}
+
+.hero h1 {
+    color: #000;
+    font-size: 48px;
+}
+
+.hero p {
+    color: #333;
+    font-size: 18px;
+}
+
+.intro {
+    background-color: rgb(0, 0, 0);
+    text-align: center;
+    padding: 50px 0;
+    -webkit-text-fill-color: #BBC6CC;
+}
+
+.products {
+    display: flex;
+    gap: 2px;
+    overflow-x: auto;   
+    scrollbar-width: none;
+    width: 100%;
+    padding: 2px 0;     
+    overscroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+   scroll-behavior: auto;
+}
+
+.products a,
+.products img {
+    -webkit-user-drag: none;
+    -moz-user-select: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.products:active {
+    cursor: grabbing;
+}
+
+.product-card {
+    flex: 0 0 783px;
+    height: calc(537px - 12px);
+    overflow: hidden;
+    background: #f5f5f5;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.product-card figure,
+.product-card img {
+    width: 783px;
+    height: calc(537px - 12px);
+    object-fit: cover;
+    pointer-events: none;
+    transition: transform 0.3s ease;
+    z-index: 1;
+    margin: 0;
+    display: block;
+}
+
+.product-card:hover img {
+    transform: scale(1.06);
+}
+
+.product-card .info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 1px;
+    font-size: 12px;
+    font-weight: 700px;
+    line-height: normal;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    position: absolute;
+    bottom: 18px;
+    left: 30px;
+    right: 30px;
+    z-index: 10;
+    gap: 12px;
+    pointer-events: none;  
+    max-width: calc(100% - 60px); 
+}
+
+.product-card .info .amount {
+    margin-left: 8px;       
+    pointer-events: auto;
+    color: #000;
+    font-size: 12px;
+    font-weight: 700;
+    flex   : 0 0 auto;
+    white-space: nowrap;
+
+}
+
+.product-card .info h3 {
+    margin: 0;
+    flex: 1 1 60%;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 11px;
+    color: #000;
+    pointer-events: auto;
+    min-width: 0;
+    margin-right: 12px;
+}
+
+
+.video-hero {
+    width: 100%;
+    height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.video-hero video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+.footer {
+    background: #000;
+    color: #fff;
+    padding: 50px 20px;
+}
+
+.footer-top {
+    border-bottom: 1px solid #333;
+    padding-bottom: 130px;
+    display: flex;
+    scroll-padding-top: 60px;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    margin-top: 100px;
+}
+
+.newsletter-text p {
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.email-label {
+    font-size: 15px;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.newsletter-email input {
+    width: 100%;
+    background: none;
+    border: none;
+    border-bottom: 1px solid #fff;
+    padding: 10px 0;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+    padding-bottom: 130px;
+}
+
+.footer-logo p {
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.footer-links p {
+    display:block;
+    font-size: 12px;
+    margin: 6px 0;
+    color: white;
+
+}
+
+.footer-description p {
+    font-size: 10px;
+    line-height: 1.5;
+    color: #ccc;
+    max-width: 450px;
+}
+
+@media (max-width: 768px) {
+    .footer-top,
+    .footer-bottom {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    :root {
+        --nav-height: 56px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .navbar {
+        padding: 0 12px;
+    }
+        .navbar ul { position: static; transform: none; justify-content: center; gap: 12px; }
+    .logo-link { right: 12px; }
+    .nav-item.shop .submenu { left: 0; transform: none; top: calc(100% + 4px); }
+    .navbar.logo-left {
+        padding-left: 56px;
+    }
+}
+
+footer.footer {
+    background-color: #000 !important;
+}

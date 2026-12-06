@@ -1,0 +1,13 @@
+# dependencies and build output (never push these)
+node_modules
+.next
+out
+
+# local / secret files
+.env*
+.vercel
+
+# misc
+*.log
+.DS_Store
+Thumbs.db

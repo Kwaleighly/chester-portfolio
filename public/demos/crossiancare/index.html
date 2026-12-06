@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Crossian Care</title>
+
+    <!-- Loads the Google Fonts used throughout the page (Montserrat and Playfair Display) -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+
+    <!-- Loads Font Awesome so we can use icons like the envelope, lock, and shield icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Links to the CSS file that styles this login page -->
+    <link rel="stylesheet" href="index.css">
+
+    <!-- Sets the browser tab icon to the HCDC logo -->
+    <link href="Images/HcdcLogo.png" rel="icon">
+</head>
+
+<body>
+
+    <!-- Main container that holds both the left info side and the right login card -->
+    <div class="login-wrapper">
+
+        <!-- LEFT SIDE: Shows school info and branding -->
+        <div class="info-side">
+            <div class="info-content">
+
+                <!-- Small label/badge that tells the user what this system is -->
+                <div class="badge"><i class="fas fa-microscope"></i> A School Clinic Management System</div>
+
+                <!-- Main title/brand name of the system -->
+                <h1 class="brand-title">Crossian<span>Care</span></h1>
+
+                <!-- Short description about the school and its mission -->
+                <div class="mission-text">
+                    <p>The <strong>Holy Cross of Davao College</strong> is a Christ-centered globally responsive
+                        institution dedicated to providing quality education and holistic development.</p>
+                    <p>From faith to truth, we uphold the values of servant leadership, stewardship, and synodality.</p>
+                </div>
+
+                <!-- Small footer icons at the bottom of the left panel -->
+                <div class="info-footer">
+                    <span><i class="fas fa-shield-alt"></i> Secure Access</span>
+                    <span><i class="fas fa-heartbeat"></i> Student Wellness</span>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE: The actual login form card -->
+        <div class="login-card">
+
+            <!-- Top header bar of the card with the system name -->
+            <div class="card-header">
+                CROSSIAN CARE LOG-IN
+            </div>
+
+            <div class="card-content">
+
+                <!-- HCDC logo shown above the form -->
+                <img src="Images/HcdcLogo.png" alt="HCDC Logo" class="form-logo">
+
+                <!-- The login form — triggers the login logic in index.js when submitted -->
+                <form id="loginForm">
+
+                    <!-- Email input field — only accepts @hcdc.edu.ph emails -->
+                    <div class="input-group">
+                        <label>HCDC Email</label>
+                        <div class="input-wrapper-inner">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="emailInput" placeholder="name@hcdc.edu.ph" required>
+                        </div>
+                        <!-- Error message shown if the email format is wrong -->
+                        <p id="error-msg" class="error-text">Please use your @hcdc.edu.ph account.</p>
+                    </div>
+
+                    <!-- Password input field with a show/hide toggle button -->
+                    <div class="input-group">
+                        <label>Password</label>
+                        <div class="input-wrapper-inner">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="passwordInput" placeholder="••••••••" required>
+                            <!-- Clicking the eye icon calls togglePassword() to show or hide the password -->
+                            <i class="fas fa-eye toggle-password" onclick="togglePassword()"></i>
+                        </div>
+                    </div>
+
+                    <!-- Extra options below the inputs: stay signed in + forgot password link -->
+                    <div class="form-options">
+                        <!-- Checkbox that keeps the user logged in even after closing the browser -->
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="stay-signed">
+                            <span class="checkmark"></span>
+                            Stay Signed in
+                        </label>
+                        <!-- Link that opens a Google Form for password reset requests -->
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSeCFkrrKPlEym8SIP8tk3d-MRlEb-fkIiejS39KirLOMkhctw/viewform?usp=publish-editor"
+                            class="forgot-link">Forgot Password?</a>
+                    </div>
+
+                    <!-- Submit button that triggers the login process -->
+                    <button type="submit" class="btn-primary-login">
+                        Login to Portal <i class="fas fa-arrow-right"></i>
+                    </button>
+
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // togglePassword() — shows or hides the password when the eye icon is clicked
+        function togglePassword() {
+            const input = document.getElementById('passwordInput');
+            const icon = document.querySelector('.toggle-password');
+
+            // If the password is currently hidden, show it and switch to the eye-slash icon
+            if (input.type === "password") {
+                input.type = "text";
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                // If the password is currently visible, hide it and switch back to the eye icon
+                input.type = "password";
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        }
+    </script>
+
+    <!-- Loads the main login logic (email validation, authentication, redirecting after login) -->
+    <script src="index.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,825 @@
+/* MainDashboard.css
+   Comments added to explain dashboard layout and components.
+*/
+
+/* Root variables shared across dashboard */
+:root {
+    --primary: #b00d08;
+    --primary-dark: #8b0a06;
+    --accent: #1e90ff;
+    --accent-light: #e6f2ff;
+    --white: #ffffff;
+    --danger: #e53e3e;
+    --text: #2d3748;
+    --bg-light: #fdf2f2;
+}
+
+/* Reset defaults */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Base body styles for dashboard */
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+    background-color: var(--white);
+}
+
+/* Navbar layout and sticky behavior */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 10%;
+    background: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* Logo area */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 700;
+    font-size: 1.4rem;
+    letter-spacing: 0.5px;
+    color: var(--text);
+    text-decoration: none;
+}
+
+/* Logo accent color */
+.logo span {
+    color: var(--primary);
+}
+
+/* Logo image sizing */
+.logo-img {
+    height: 45px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* Nav links layout */
+.nav-links {
+    display: flex;
+    list-style: none;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+/* Space between nav items */
+.nav-links li {
+    margin-left: 2rem;
+}
+
+/* Link base styles */
+.nav-links li a {
+    text-decoration: none;
+    color: #444;
+    font-weight: 600;
+    transition: 0.3s;
+    position: relative;
+    padding: 5px 0;
+}
+
+/* Underline animation for links */
+.nav-links li a::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: var(--primary);
+    border-radius: 10px;
+    transform: scaleX(0);
+    transform-origin: bottom right;
+    transition: transform 0.3s ease-out;
+}
+
+/* Hover and active underline */
+.nav-links li a:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+}
+
+.nav-links li a.active::after {
+    transform: scaleX(1);
+}
+
+/* Color change on hover or active */
+.nav-links li a:hover,
+.nav-links li a.active {
+    color: var(--primary);
+}
+
+/* CTA button style in navbar */
+.btn-cta {
+    background: var(--primary) !important;
+    color: var(--white) !important;
+    padding: 10px 30px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+    white-space: nowrap; 
+    min-width: 200px;
+}
+
+/* Hover for CTA */
+.btn-cta:hover {
+    background: var(--primary-dark) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(176, 13, 8, 0.3);
+}
+
+/* Hero area with background image and overlay */
+.hero {
+    height: 80vh;
+    background: linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.3)),
+                url('Building.png') no-repeat center center/cover;
+    display: flex;
+    align-items: center;
+    padding: 0 10%;
+}
+
+/* Hero heading style */
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+}
+
+/* Accent color in hero heading */
+.hero h1 span {
+    color: var(--primary);
+}
+
+/* Small badge used in hero */
+.badge {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: var(--bg-light);
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 0.8rem;
+    border-radius: 50px;
+    margin-bottom: 1rem;
+}
+
+/* Primary button style used in hero */
+.btn-primary {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    background: var(--primary);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 50px;
+    margin-right: 1rem;
+    transition: 0.4s;
+}
+
+/* Hover for primary button */
+.btn-primary:hover {
+    transform: translateY(-5px);
+    background: var(--primary-dark);
+    box-shadow: 0 5px 15px rgba(176, 13, 8, 0.3);
+}
+
+/* Secondary outline button */
+.btn-secondary-outline {
+    display: inline-block;
+    padding: 1rem 2rem;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    background: transparent;
+    text-decoration: none;
+    border-radius: 50px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+/* Hover flips outline button to filled */
+.btn-secondary-outline:hover {
+    transform: translateY(-5px) !important;
+    background: var(--primary) !important;
+    color: var(--white) !important;
+    box-shadow: 0 5px 15px rgba(176, 13, 8, 0.3) !important;
+}
+
+/* Active press state for outline button */
+.btn-secondary-outline:active {
+    transform: translateY(-2px);
+}
+
+/* Status bar area below hero */
+.status-bar {
+    padding: 0 10%;
+    margin-top: -50px;
+}
+
+/* Card that shows status items */
+.status-card {
+    background: var(--white);
+    display: flex;
+    justify-content: space-around;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Small dot used to show status */
+.dot {
+    height: 10px;
+    width: 10px;
+    background: #48bb78;
+    border-radius: 50%;
+}
+
+/* Wellness hub section spacing */
+.wellness-hub {
+    padding: 8rem 10% 5rem;
+    background: var(--bg-light);
+}
+
+/* Container max width */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Section title style */
+.section-title {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+}
+
+/* Grid for tips cards, responsive */
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+/* Tip card look */
+.tip-card {
+    background: var(--white);
+    padding: 2.5rem;
+    border-radius: 15px;
+    text-align: center;
+    transition: 0.3s;
+    border: 1px solid #eee;
+}
+
+/* Hover lift for tip card */
+.tip-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--accent);
+    box-shadow: 0 10px 20px rgba(30, 144, 255, 0.1);
+}
+
+/* Appointment CTA area */
+.appointment-cta {
+    padding: 6rem 10%;
+    background: var(--primary-dark);
+    color: var(--white);
+    text-align: center;
+}
+
+/* Appointment button style */
+.btn-appointment {
+    margin-top: 2rem;
+    padding: 1.2rem 3rem;
+    background: var(--accent);
+    color: var(--white);
+    border: 2px solid transparent;
+    border-radius: 50px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Hover flips appointment button */
+.btn-appointment:hover {
+    background: var(--white);
+    color: var(--accent);
+    transform: scale(1.05);
+    border: 2px solid var(--accent);
+}
+
+/* Footer area */
+footer {
+    background: #1a202c;
+    color: #a0aec0;
+    padding: 3rem 10%;
+    text-align: center;
+}
+
+/* Status info small layout */
+.status-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Icon inside status info */
+.status-info .icon img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    display: block;
+}
+
+/* Tip icon area */
+.tip-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.tip-icon img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+/* Side drawer for appointment form or details */
+.side-drawer {
+    position: fixed;
+    top: 0;
+    right: -500px;
+    width: 400px;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(15px);
+    box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+    transition: right 0.4s ease-in-out;
+    z-index: 1000;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+/* Drawer content fills height */
+.drawer-content {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Open state moves drawer into view */
+.side-drawer.open {
+    right: 0;
+}
+
+/* Overlay behind drawer */
+.drawer-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    z-index: 999;
+}
+
+.drawer-overlay.active {
+    display: block;
+}
+
+/* Mini appointment card inside drawer */
+.appointment-card-mini {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Input groups inside mini card */
+.appointment-card-mini .input-group {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+/* Form controls inside mini card */
+.appointment-card-mini input,
+.appointment-card-mini select,
+.appointment-card-mini textarea {
+    width: 100%;
+    display: block;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+/* Appointment button full width in mini card */
+.appointment-card-mini .btn-appointment {
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* Input padding for mini card */
+.appointment-card-mini input {
+    padding: 0.8rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+/* Close button style for drawer */
+.close-btn {
+    font-size: 2.5rem;
+    line-height: 1;
+    color: var(--text);
+    transition: color 0.2s;
+}
+
+.close-btn:hover {
+    color: var(--primary);
+}
+
+/* Small header text inside mini form */
+.form-header-mini p {
+    margin-bottom: 25px;
+    color: #4a5568;
+    font-size: 0.95rem;
+}
+
+/* Labels inside mini form */
+.appointment-card-mini .input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+/* Active nav link color */
+.nav-links a.active {
+    color: var(--primary) !important;
+}
+
+/* Active underline for nav link */
+.nav-links a.active::after {
+    transform: scaleX(1);
+}
+
+/* Secondary outline button as real button */
+button.btn-secondary-outline {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Textarea message area */
+#emailMessage {
+    margin-top: 5px;
+    resize: vertical;
+}
+
+/* Dot open/closed visual states */
+.dot.open {
+    background: #48bb78 !important;
+    box-shadow: 0 0 8px rgba(72, 187, 120, 0.5);
+}
+
+.dot.closed {
+    background: #e53e3e !important;
+    box-shadow: 0 0 8px rgba(229, 62, 62, 0.5);
+}
+
+/* Profile area (same as other pages) */
+.profile-container {
+    position: relative;
+    margin-left: 1.5rem;
+    cursor: pointer;
+}
+
+.profile-icon {
+    width: 45px;
+    height: 45px;
+    background-color: var(--accent);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+    border: 2px solid var(--white);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.profile-dropdown {
+    display: none;
+    position: absolute;
+    top: 55px;
+    right: 0;
+    background: white;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    z-index: 1001;
+    min-width: 120px;
+}
+
+.profile-dropdown.show {
+    display: block;
+}
+
+/* Logout link inside profile dropdown */
+.logout-link {
+    width: 100%;
+    padding: 12px 20px;
+    border: none;
+    background: none;
+    color: var(--danger);
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.logout-link:hover {
+    background: var(--bg-light);
+}
+
+/* Announcement bar at top with marquee */
+.announcement-bar {
+    background: var(--primary-dark);
+    color: var(--white);
+    padding: 10px 0;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+/* Marquee animation for announcements */
+.marquee-content {
+    display: inline-block;
+    padding-left: 100%;
+    animation: marquee 25s linear infinite;
+}
+@keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+}
+
+/* Events section spacing */
+.events-section { 
+    padding: 5rem 10%; 
+    background: #fff; 
+}
+
+/* Grid for events */
+.events-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 2rem; 
+}
+
+/* Event card layout */
+.event-card { 
+    display: flex; 
+    background: var(--bg-light); 
+    border-radius: 12px; 
+    overflow: hidden; 
+    transition: 0.3s; 
+    border: 1px solid #eee;
+}
+
+/* Hover lift for event card */
+.event-card:hover { 
+    transform: translateY(-5px); 
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05); 
+}
+
+/* Date block for event card */
+.event-date { 
+    background: var(--primary); 
+    color: white; padding: 1rem; 
+    text-align: center; 
+    min-width: 80px; 
+}
+
+.event-date span { 
+    display: block; 
+    font-size: 1.5rem; 
+    font-weight: 700; 
+}
+
+/* Event details area */
+.event-details { 
+    padding: 1rem; 
+}
+
+/* Floating action button for quick actions */
+.fab-button {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background-color: var(--danger);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(229, 62, 62, 0.4);
+    z-index: 999;
+    animation: pulse-ring 2s infinite;
+    transition: transform 0.3s;
+    text-decoration: none;
+}
+.fab-button:hover { 
+    transform: scale(1.1); 
+}
+
+/* Pulse animation for FAB */
+@keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 rgba(229, 62, 62, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(229, 62, 62, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(229, 62, 62, 0); }
+}
+
+/* Common entrance animations used across the page */
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-24px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(32px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-40px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(40px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.88); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes shimmer {
+    0%   { background-position: -400px 0; }
+    100% { background-position: 400px 0; }
+}
+
+/* Staggered reveal for hero content */
+.hero-content .badge {
+    opacity: 0;
+    animation: fadeInDown 0.7s ease forwards;
+    animation-delay: 0.1s;
+}
+
+.hero-content h1 {
+    opacity: 0;
+    animation: fadeInUp 0.8s ease forwards;
+    animation-delay: 0.35s;
+}
+
+.hero-content p {
+    opacity: 0;
+    animation: fadeInUp 0.8s ease forwards;
+    animation-delay: 0.55s;
+}
+
+.hero-content .hero-btns {
+    opacity: 0;
+    animation: fadeInUp 0.8s ease forwards;
+    animation-delay: 0.75s;
+}
+
+/* Reveal helper classes used for scroll animations */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.from-left {
+    transform: translateX(-40px);
+}
+
+.reveal.from-right {
+    transform: translateX(40px);
+}
+
+.reveal.scale-up {
+    transform: scale(0.9);
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translate(0) scale(1);
+}
+
+/* Stagger helper for groups */
+.reveal-stagger > *:nth-child(1) { transition-delay: 0s; }
+.reveal-stagger > *:nth-child(2) { transition-delay: 0.15s; }
+.reveal-stagger > *:nth-child(3) { transition-delay: 0.3s; }
+.reveal-stagger > *:nth-child(4) { transition-delay: 0.45s; }
+
+/* Hover effects for status card */
+.status-card {
+    transition: box-shadow 0.3s ease;
+}
+
+.status-card:hover {
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* Small hover lift for status info */
+.status-info {
+    transition: transform 0.2s ease;
+}
+
+.status-info:hover {
+    transform: translateY(-2px);
+}
+
+/* Tip card hover with springy feel */
+.tip-card {
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.35s ease,
+                border-color 0.3s ease;
+}
+
+.tip-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(30, 144, 255, 0.15);
+}
+
+/* Event card hover */
+.event-card {
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.3s ease;
+}
+
+.event-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+/* Decorative underline for section titles */
+.section-title {
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%) scaleX(0);
+    width: 60px;
+    height: 3px;
+    background: var(--primary);
+    border-radius: 4px;
+    transition: transform 0.5s ease 0.4s;
+}
+
+.section-title.visible::after {
+    transform: translateX(-50%) scaleX(7);
+}
+
+/* Smooth transitions for primary buttons and FAB */
+.btn-primary {
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+                background 0.3s ease,
+                box-shadow 0.3s ease;
+}
+.fab-button {
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.fab-button:hover {
+    transform: scale(1.18) rotate(-5deg);
+}

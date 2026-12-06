@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Crossian Care</title>
+
+    <!-- Links to the CSS file that styles this About page -->
+    <link rel="stylesheet" href="About.css">
+
+    <!-- Sets the browser tab icon to the HCDC logo -->
+    <link href="Images/HcdcLogo.png" rel="icon">
+</head>
+<body>
+
+    <!-- NAVIGATION BAR: same navbar used across all pages for easy navigation -->
+    <nav class="navbar">
+
+        <!-- Logo that brings the user back to the main dashboard when clicked -->
+        <a href="MainDashboard.html" class="logo">
+            <img src="Images/HcdcLogo.png" alt="HCDC Logo" class="logo-img">
+            Crossian<span>Care</span>
+        </a>
+
+        <!-- Page navigation links — "About" is marked active since we're on this page -->
+        <ul class="nav-links">
+            <li><a href="MainDashboard.html">Home</a></li>
+            <li><a href="Services.html">Services</a></li>
+            <li><a href="About.html" class="active">About</a></li>
+
+            <!-- Emergency button styled separately so it stands out from the other links -->
+            <li><a href="Emergency.html" class="btn-cta">Emergency Contact</a></li>
+
+            <!-- Profile icon on the top right — clicking it reveals the logout dropdown -->
+            <li class="profile-container">
+                <div class="profile-icon" id="profileIcon">??</div>
+                <!-- Dropdown that shows the logout button when the profile icon is clicked -->
+                <div class="profile-dropdown" id="profileDropdown">
+                    <button id="logoutBtn" class="logout-link">Logout</button>
+                </div>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- HERO SECTION: the banner at the top of the About page -->
+    <header class="about-hero">
+        <div class="hero-content fade-in">
+            <!-- Small badge showing how long the clinic has been running -->
+            <div class="badge"><strong>Since 1951</strong></div>
+            <h1>Our Mission is Your <span>Well-being</span></h1>
+            <p><strong>Committed to providing world-class healthcare for our student community.</strong></p>
+        </div>
+    </header>
+
+    <!-- STATS BAR: shows four key numbers about the clinic -->
+    <!-- The numbers count up from 0 to their target value using JavaScript (About.js) -->
+    <section class="stats-bar">
+        <div class="container stats-grid">
+
+            <!-- Stat 1: Years the clinic has been in service -->
+            <div class="stat-item">
+                <div class="stat-number-wrap">
+                    <!-- data-target tells the JS what number to count up to -->
+                    <span class="stat-number" data-target="75">0</span><span class="stat-suffix">+</span>
+                </div>
+                <p class="stat-label">Years of Service</p>
+            </div>
+
+            <!-- Stat 2: Number of students the clinic helps every year -->
+            <div class="stat-item">
+                <div class="stat-number-wrap">
+                    <span class="stat-number" data-target="9000">0</span><span class="stat-suffix">+</span>
+                </div>
+                <p class="stat-label">Students Served Annually</p>
+            </div>
+
+            <!-- Stat 3: Total number of medical staff working at the clinic -->
+            <div class="stat-item">
+                <div class="stat-number-wrap">
+                    <span class="stat-number" data-target="10">0</span><span class="stat-suffix">+</span>
+                </div>
+                <p class="stat-label">Medical Staff</p>
+            </div>
+
+            <!-- Stat 4: Patient satisfaction percentage -->
+            <div class="stat-item">
+                <div class="stat-number-wrap">
+                    <span class="stat-number" data-target="98">0</span><span class="stat-suffix">%</span>
+                </div>
+                <p class="stat-label">Patient Satisfaction</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- STORY SECTION: tells the history of the clinic in a two-column layout -->
+    <section class="story-section">
+        <div class="container flex-split">
+
+            <!-- Left side: clinic photo with an experience badge overlaid on top of it -->
+            <div class="story-image">
+                <img src="Images/Clinicpic.png" alt="Clinic History">
+                <!-- Small badge sitting on top of the image showing years of experience -->
+                <div class="experience-badge">
+                    <span class="years"><strong>75</strong></span>
+                    <p><strong>Years of Excellence</strong></p>
+                </div>
+            </div>
+
+            <!-- Right side: written history of how the clinic started and grew -->
+            <div class="story-text">
+                <span class="tag"><strong>The Journey</strong></span>
+                <h2>A Legacy of Caring</h2>
+                <p>Built on the belief that learning and wellness go hand in hand, our Campus Clinic began as a simple first aid station supporting students through everyday challenges. Over time, it has grown into a trusted hub for health and wellness on campus, a place where students, faculty, and staff can find care, guidance, and support.</p>
+                <p>Today, we blend modern medical practices with the warmth of a school community, ensuring that every visit feels personal, compassionate, and focused on helping individuals thrive both in and out of the classroom.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- MISSION & VISION SECTION: shows the clinic's official mission and vision side by side -->
+    <section class="mission-vision-section">
+        <div class="container">
+            <div class="mv-grid">
+
+                <!-- Mission card: what the clinic aims to do every day -->
+                <div class="mv-card mission-card">
+                    <!-- SVG icon — a clock shape representing time and commitment -->
+                    <div class="mv-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/>
+                        </svg>
+                    </div>
+                    <h3>Our Mission</h3>
+                    <p>To provide accessible, compassionate, and high-quality healthcare services that support the academic success and overall well-being of every student, faculty member, and staff within our campus community.</p>
+                </div>
+
+                <!-- Vertical divider line between the two cards -->
+                <div class="mv-divider"></div>
+
+                <!-- Vision card: what the clinic hopes to become in the future -->
+                <div class="mv-card vision-card">
+                    <!-- SVG icon — an eye shape representing looking forward/vision -->
+                    <div class="mv-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </div>
+                    <h3>Our Vision</h3>
+                    <p>To be the leading campus health center in the region — a model of integrated, student-centered care that empowers individuals to lead healthy, productive, and fulfilling lives.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CORE VALUES SECTION: shows three values the clinic stands by -->
+    <section class="values-section">
+        <div class="container">
+            <h2 class="section-title"><strong>Our Core Values</strong></h2>
+            <div class="values-grid">
+
+                <!-- Value 1: Integrity -->
+                <div class="value-card">
+                    <div class="value-icon">
+                        <img src="Images/integrity.png" alt="Integrity Icon">
+                    </div>
+                    <h3><strong>Integrity</strong></h3>
+                    <p>Upholding the highest standards of medical ethics and unwavering student confidentiality.</p>
+                </div>
+
+                <!-- Value 2: Holistic Care -->
+                <div class="value-card">
+                    <div class="value-icon">
+                        <img src="Images/holistic.png" alt="Holistic Care Icon">
+                    </div>
+                    <h3><strong>Holistic Care</strong></h3>
+                    <p>Nurturing each individual's mind, body, and spirit, through a dedicated focus on overall wellness, not just symptoms.</p>
+                </div>
+
+                <!-- Value 3: Innovation -->
+                <div class="value-card">
+                    <div class="value-icon">
+                        <img src="Images/innovation.png" alt="Innovation Icon">
+                    </div>
+                    <h3><strong>Innovation</strong></h3>
+                    <p>Empowering healthcare through advanced digital records and the latest diagnostic technologies for more efficient care.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- TEAM SECTION: introduces the clinic's medical staff with their photos and roles -->
+    <section class="team-section">
+        <div class="container">
+            <div class="section-header">
+                <h2><strong>Our</strong> <span><strong>Team</strong></span></h2>
+            </div>
+
+            <!-- Grid of team member cards — each card has a photo, name, role, and short bio -->
+            <div class="team-grid">
+
+                <!-- Team Member 1: General Physician -->
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="Images/Sarona.png " alt="Dr. Rhian Clyde Sarona">
+                    </div>
+                    <div class="team-info">
+                        <h4>Dr. Rhian Clyde Sarona</h4>
+                        <span class="team-role">General Physician</span>
+                        <p>Dedicated to accessible, evidence-based medicine with a warm, student-first approach to every consultation.</p>
+                    </div>
+                </div>
+
+                <!-- Team Member 2: Head Nurse -->
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="Images/Delacruz.png" alt="Nurse Chester Delacruz">
+                    </div>
+                    <div class="team-info">
+                        <h4>Nurse Chester Delacruz</h4>
+                        <span class="team-role">Head Nurse</span>
+                        <p>Known for his calm demeanor and attentive care, Chester ensures every patient feels safe and well-supported.</p>
+                    </div>
+                </div>
+
+                <!-- Team Member 3: Pediatrician -->
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="Images/Jabol.png" alt="Dr. Jerick Jabol">
+                    </div>
+                    <div class="team-info">
+                        <h4>Dr. Jerick Jabol</h4>
+                        <span class="team-role">Pediatrician</span>
+                        <p>Passionate about children's health and development, Jerick provides compassionate care tailored to young patients.</p>
+                    </div>
+                </div>
+
+                <!-- Team Member 4: Mental Health Counselor -->
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="Images/Napalit.jpg" alt="Mr. Ezekiel John Napalit">
+                    </div>
+                    <div class="team-info">
+                        <h4>Mr. Ezekiel John Napalit</h4>
+                        <span class="team-role">Mental Health Counselor</span>
+                        <p>Facilitates 1-on-1 counseling and stress relief workshops in our mindfulness spaces.</p>
+                    </div>
+                </div>
+
+                <!-- Team Member 5: Emergency Response Nurse -->
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="Images/Romarate.png" alt="Nurse John Vincent Romarate">
+                    </div>
+                    <div class="team-info">
+                        <h4>Nurse John Vincent Romarate</h4>
+                        <span class="team-role">Emergency Response Nurse</span>
+                        <p>Coordinates first-aid assistance and manages immunization tracking for the student body.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION: shows quotes from students about their clinic experience -->
+    <section class="testimonials-section">
+        <div class="container">
+            <span class="tag" style="color: var(--accent);">What Students Say</span>
+            <h2 class="section-title" style="margin-top: 0.5rem; color: var(--white);"><strong>Voices from Our Community</strong></h2>
+
+            <!-- Grid of three testimonial cards — one per student -->
+            <div class="testimonials-grid">
+
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card">
+                    <!-- Large decorative opening quote mark -->
+                    <div class="quote-mark">&ldquo;</div>
+                    <p>The clinic staff were incredibly kind and professional. I was nervous about my first visit but they made me feel completely at ease. I'm so grateful this service exists on campus.</p>
+                    <!-- Author info: initials shown in a colored circle, name, and course -->
+                    <div class="testimonial-author">
+                        <div class="author-avatar">JM</div>
+                        <div>
+                            <strong>Juan Miguel R.</strong>
+                            <span>3rd Year, BSCS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card">
+                    <div class="quote-mark">&ldquo;</div>
+                    <p>Fast, thorough, and genuinely caring. Dr. Santos took the time to explain everything to me clearly. Crossian Care has made a real difference in how I manage my health at school.</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AC</div>
+                        <div>
+                            <strong>Angela Cruz</strong>
+                            <span>2nd Year, BS Psych</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card">
+                    <div class="quote-mark">&ldquo;</div>
+                    <p>I visited during midterms when I was completely burnt out and sick. The team treated me with so much compassion. It genuinely felt like family, not just a medical facility.</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">RB</div>
+                        <div>
+                            <strong>Ramon Buenaventura</strong>
+                            <span>1st Year, BSIT</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER CTA: a final call-to-action banner encouraging students to check the services -->
+    <section class="about-footer-cta">
+        <div class="cta-content">
+            <h2>Ready to prioritize your health?</h2>
+            <!-- Button that brings the user to the Services page -->
+            <a href="Services.html" class="btn-appointment-white">View Our Services</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 School Clinic. All Rights Reserved.</p>
+            <p>GH Building, Room 103 | mdc@hcdc.edu.ph</p>
+        </div>
+    </footer>
+
+    <!-- Handles syncing the logged-in user's info (like showing their initials in the profile icon) -->
+    <script src="auth-sync.js"></script>
+
+    <!-- Loads the About page logic: animates the stat numbers counting up from 0 on scroll -->
+    <script src="About.js"></script>
+
+</body>
+</html>
